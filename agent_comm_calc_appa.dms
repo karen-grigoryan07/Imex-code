@@ -348,18 +348,28 @@ in case of insurance->policy_template_id != 98{
 
                 // Բոլոր մնացած դեպքերի համար ՝ Երևան, Արագածոտն, Արարատ, Արմավիր, Գեղարքունիք, Կոտայք
 
-                in case of policy->insured_person->addresses->location1_id == "2" || policy->insured_person->addresses->location1_id == "3" || policy->insured_person->addresses->location1_id == "5" || policy->insured_person->addresses->location1_id == "6" || policy->insured_person->addresses->location1_id == "7" || policy->insured_person->addresses->location1_id == "9" || policy->insured_person->addresses->location1_id == "0" {  
+                in case of policy->insured_person->addresses->location1_id == "2" || policy->insured_person->addresses->location1_id == "3" || policy->insured_person->addresses->location1_id == "5" || policy->insured_person->addresses->location1_id == "6" || policy->insured_person->addresses->location1_id == "7" || policy->insured_person->addresses->location1_id == "9" || empty(policy->insured_person->addresses->location1_id){  
                     in case of dyn_object->bm_class_id == 1 {
                         variable actions = array("ASWA_5");  
                         variable actions = array_push(actions,"CORRECTION");
                     } 
+
+                    in case of dyn_object->bm_class_id == 25 {
+                        variable actions = array("ASWA_25");  
+                        variable actions = array_push(actions,"CORRECTION");
+                    }
                 }
 
                 // Բոլոր մնացած դեպքերի համար ՝ Երևան, Արագածոտն, Արարատ, Արմավիր, Գեղարքունիք, Կոտայք
 
-                in case of policy->insured_person->addresses->location1_id == "2" || policy->insured_person->addresses->location1_id == "3" || policy->insured_person->addresses->location1_id == "5" || policy->insured_person->addresses->location1_id == "6" || policy->insured_person->addresses->location1_id == "7" || policy->insured_person->addresses->location1_id == "9"  || policy->insured_person->addresses->location1_id == "0" {  
+                in case of policy->insured_person->addresses->location1_id == "2" || policy->insured_person->addresses->location1_id == "3" || policy->insured_person->addresses->location1_id == "5" || policy->insured_person->addresses->location1_id == "6" || policy->insured_person->addresses->location1_id == "7" || policy->insured_person->addresses->location1_id == "9"  || empty(policy->insured_person->addresses->location1_id) {  
                     in case of dyn_object->bm_class_id > 20 && dyn_object->bm_class_id < 25 {
                         variable actions = array("ASWA_10");  
+                        variable actions = array_push(actions,"CORRECTION");
+                    }
+
+                    in case of dyn_object->bm_class_id == 25 {
+                        variable actions = array("ASWA_25");  
                         variable actions = array_push(actions,"CORRECTION");
                     }
                 }
@@ -559,18 +569,28 @@ in case of insurance->policy_template_id != 98{
 
                 // Բոլոր մնացած դեպքերի համար ՝ Երևան, Արագածոտն, Արարատ, Արմավիր, Գեղարքունիք, Կոտայք
 
-                in case of policy->insured_organization->addresses->location1_id == "2" || policy->insured_organization->addresses->location1_id == "3" || policy->insured_organization->addresses->location1_id == "5" || policy->insured_organization->addresses->location1_id == "6" || policy->insured_organization->addresses->location1_id == "7" || policy->insured_organization->addresses->location1_id == "9" || policy->insured_organization->addresses->location1_id == "0" {  
+                in case of policy->insured_organization->addresses->location1_id == "2" || policy->insured_organization->addresses->location1_id == "3" || policy->insured_organization->addresses->location1_id == "5" || policy->insured_organization->addresses->location1_id == "6" || policy->insured_organization->addresses->location1_id == "7" || policy->insured_organization->addresses->location1_id == "9" || empty(policy->insured_person->addresses->location1_id) {  
                     in case of dyn_object->bm_class_id == 1 {
                         variable actions = array("ASWA_5");  
                         variable actions = array_push(actions,"CORRECTION");
                     } 
+
+                    in case of dyn_object->bm_class_id == 25 {
+                        variable actions = array("ASWA_25");  
+                        variable actions = array_push(actions,"CORRECTION");
+                    }
                 }
 
                 // Բոլոր մնացած դեպքերի համար ՝ Երևան, Արագածոտն, Արարատ, Արմավիր, Գեղարքունիք, Կոտայք
 
-                in case of policy->insured_organization->addresses->location1_id == "2" || policy->insured_organization->addresses->location1_id == "3" || policy->insured_organization->addresses->location1_id == "5" || policy->insured_organization->addresses->location1_id == "6" || policy->insured_organization->addresses->location1_id == "7" || policy->insured_organization->addresses->location1_id == "9" || policy->insured_organization->addresses->location1_id == "0" {  
+                in case of policy->insured_organization->addresses->location1_id == "2" || policy->insured_organization->addresses->location1_id == "3" || policy->insured_organization->addresses->location1_id == "5" || policy->insured_organization->addresses->location1_id == "6" || policy->insured_organization->addresses->location1_id == "7" || policy->insured_organization->addresses->location1_id == "9" || empty(policy->insured_person->addresses->location1_id) {  
                     in case of dyn_object->bm_class_id > 20 && dyn_object->bm_class_id < 25 {
                         variable actions = array("ASWA_10");  
+                        variable actions = array_push(actions,"CORRECTION");
+                    }
+
+                    in case of dyn_object->bm_class_id == 25 {
+                        variable actions = array("ASWA_25");  
                         variable actions = array_push(actions,"CORRECTION");
                     }
                 }
@@ -579,4 +599,4 @@ in case of insurance->policy_template_id != 98{
     }
 }
 
-//////////// Karen Grigoryan End ////////////////  
+//////////// Karen Grigoryan End ////////////////    
