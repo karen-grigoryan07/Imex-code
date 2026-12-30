@@ -4,29 +4,19 @@
     գրանցման հասցնե Տավուշ լինելու դեպքում՝ 25%
 */
 //////////////// Karen Grigoryan 3662-"ԵՐԱԿ ԳՐՈՒՊ" ՍՊԸ-ի ԱՊՊԱ նմուշի միջնորդավճարը start ////////////////
-in case of agent_info->agent_code == "3662" {  
-    variable days = 0;
-    variable days = date_difference_by_days(policy->to_date, policy->from_date) + 1;
+  
+variable days = 0;
+variable days = date_difference_by_days(policy->to_date, policy->from_date) + 1; 
 
-    /*in case of policy->insured_person->addresses->location1_id == "4" || policy->insured_organization->addresses->location1_id == "4"{
-        variable actions = array("ASWA_TAVUSH");
-        variable actions = array_push(actions,"CORRECTION"); 
-    } */
+in case of insurance->policy_template_id != 98{ 
+    in case of policy->insured_type == 1 {  
+        in case of policy->insured_person->addresses->location_type_id == 1 {  
+            in case of agent_info->agent_code == "3662" {  
+                in case of days < 89 &&  policy->insured_person->addresses->country != "ՀՀ"  { 
+                    variable actions = array("ASWA_DATE"); 
+                    variable actions = array_push(actions,"CORRECTION"); 
+                }
 
-    in case of  days < 89{
-        variable actions = array("ASWA_DATE");
-        variable actions = array_push(actions,"CORRECTION");
-    } 
-
-    in case of policy->insured_person->addresses->location1_id == "4" && days < 89   { 
-        variable actions = array("ASWA_DATE");
-        variable actions = array_push(actions,"CORRECTION");
-       
-    }
-
-    in case of insurance->policy_template_id != 98{ 
-        in case of policy->insured_type == 1 { 
-            in case of policy->insured_person->addresses->location_type_id == 1 {
                 // ԲՄ դաս 1-9, 10, 11-20, 20-26, Տավուշ 4
                 in case of policy->insured_person->addresses->location1_id == "4" {  
                     in case of dyn_object->bm_class_id >=2 && dyn_object->bm_class_id < 11 {
@@ -48,7 +38,7 @@ in case of agent_info->agent_code == "3662" {
                                     in case of dyn_object->bm_class_id == 25 {
                                         variable actions = array("ASWA_25");  
                                         variable actions = array_push(actions,"CORRECTION");
-                                    }else{ 
+                                    }else{  
                                         variable actions = array("ASWA_COMM");   
                                         variable actions = array_push(actions,"CORRECTION");
                                     }  
@@ -58,26 +48,34 @@ in case of agent_info->agent_code == "3662" {
                     } 
                 }
                 
-                in case of policy->insured_person->addresses->country == "ՀՀ"  {
+                in case of policy->insured_person->addresses->country != "ՀՀ"  {
                     in case of dyn_object->bm_class_id == 1 {
                         variable actions = array("ASWA_5"); 
                         variable actions = array_push(actions,"CORRECTION"); 
                     } 
-                }else{ 
+                } 
+
+                in case of policy->insured_person->addresses->country == "ՀՀ" && policy->insured_person->addresses->location1_id != "4" {    
                     variable actions = array("ASWA_COMM");   
                     variable actions = array_push(actions,"CORRECTION");
-                }  
+                } 
             }
         }
     }
+}
 
 
-    in case of insurance->policy_template_id != 98{ 
-        in case of policy->insured_type == 2 {
-            in case of policy->insured_organization->addresses->location_type_id == 1 { 
+in case of insurance->policy_template_id != 98{ 
+    in case of policy->insured_type == 2 {
+        in case of policy->insured_organization->addresses->location_type_id == 1 { 
+            in case of agent_info->agent_code == "3662" {  
+                in case of days < 89 && policy->insured_organization->addresses->country != "ՀՀ"  {
+                    variable actions = array("ASWA_DATE");
+                    variable actions = array_push(actions,"CORRECTION");
+                }  
                 // ԲՄ դաս 1-9, 10, 11-20, 20-26, Տավուշ 4
-                in case of policy->insured_organization->addresses->location1_id == "4" {  
-                    in case of dyn_object->bm_class_id >=2 && dyn_object->bm_class_id < 11 {
+                in case of policy->insured_organization->addresses->location1_id == "4" {   
+                    in case of dyn_object->bm_class_id >=2 && dyn_object->bm_class_id < 11 { 
                         variable actions = array("ASWA_TAVUSH_BM9");
                         variable actions = array_push(actions,"CORRECTION");  
                     }else{
@@ -96,7 +94,7 @@ in case of agent_info->agent_code == "3662" {
                                     in case of dyn_object->bm_class_id == 25 {
                                         variable actions = array("ASWA_25");  
                                         variable actions = array_push(actions,"CORRECTION");
-                                    }else{ 
+                                    }else{   
                                         variable actions = array("ASWA_COMM");   
                                         variable actions = array_push(actions,"CORRECTION");
                                     }  
@@ -106,21 +104,25 @@ in case of agent_info->agent_code == "3662" {
                     } 
                 } 
 
-                in case of policy->insured_person->addresses->country == "ՀՀ"  {
+                in case of policy->insured_organization->addresses->country != "ՀՀ"  {
                     in case of dyn_object->bm_class_id == 1 {
                         variable actions = array("ASWA_5"); 
                         variable actions = array_push(actions,"CORRECTION"); 
                     } 
-                }else{ 
+                }
+
+                in case of policy->insured_organization->addresses->country == "ՀՀ" && policy->insured_organization->addresses->location1_id != "4" {
                     variable actions = array("ASWA_COMM");   
                     variable actions = array_push(actions,"CORRECTION");
                 }  
             }
-        }
+        } 
     }
 }
+ 
 
 //////////////// Karen Grigoryan 3662-"ԵՐԱԿ ԳՐՈՒՊ" ՍՊԸ-ի ԱՊՊԱ նմուշի միջնորդավճարը end ////////////////
+
 
 //////////////// Karen Grigoryan Start ////////////////
 
